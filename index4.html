@@ -1,0 +1,2474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2e">
+<meta name="description" content="MedSuyo PH - Medicine Availability and Accessibility Platform">
+<title>MedSuyo PH | Home</title>
+
+<style>
+:root {
+  --forest:#173d2e;
+  --forest-light:#24543f;
+  --soft:#e8f0e9;
+  --cream:#f5f5ef;
+  --paper:#fffefa;
+  --ink:#17251d;
+  --muted:#68766d;
+  --border:#dce4dc;
+  --success:#28734d;
+  --warning:#95651a;
+  --danger:#a43b36;
+  --focus:#d59a35;
+  --shadow:0 5px 18px rgba(23,61,46,.08);
+  --radius:13px;
+}
+
+* {box-sizing:border-box}
+
+html {
+  scroll-behavior:auto;
+}
+
+body {
+  margin:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+}
+
+button,input,select,textarea {font:inherit}
+
+button,a {cursor:pointer}
+
+a {color:var(--forest-light)}
+
+[hidden] {display:none!important}
+
+:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+
+/* HEADER */
+
+.site-header {
+  flex-shrink:0;
+  min-height:78px;
+  padding:9px 4%;
+  background:var(--forest);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:relative;
+  z-index:10;
+}
+
+.site-header__brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.site-header__logo {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--cream);
+  color:var(--forest);
+  font-size:27px;
+  font-weight:bold;
+  flex-shrink:0;
+}
+
+.site-header__brand-name {
+  margin:0;
+  font-family:Georgia,serif;
+  font-size:21px;
+  font-weight:bold;
+  line-height:1.2;
+}
+
+.site-header__tagline {
+  margin:3px 0 0;
+  color:#dce9df;
+  font-size:11px;
+}
+
+.site-header__right {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.site-nav {
+  display:flex;
+  align-items:center;
+  gap:3px;
+}
+
+.site-nav__link {
+  padding:8px 11px;
+  color:white;
+  text-decoration:none;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.site-nav__link:hover,
+.site-nav__link.active {
+  color:var(--forest);
+  background:white;
+}
+
+.language-switch {
+  display:flex;
+  gap:4px;
+}
+
+.language-switch__button {
+  padding:7px 10px;
+  color:white;
+  background:transparent;
+  border:1px solid #ffffff80;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:12px;
+}
+
+.language-switch__button.active {
+  color:var(--forest);
+  background:white;
+}
+
+/* MAIN CONTENT */
+
+.site-main {
+  flex:1;
+  min-height:0;
+  width:100%;
+  padding:20px 4%;
+  overflow:hidden;
+}
+
+.page {
+  display:none;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+
+.page.active {
+  display:block;
+}
+
+/* ONLY SERVICES IS SCROLLABLE */
+
+body.services-mode {
+  overflow:hidden;
+}
+
+body.services-mode .site-main {
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+body.services-mode #services {
+  height:auto;
+  min-height:100%;
+}
+
+/* GENERAL */
+
+.eyebrow {
+  color:var(--success);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin:0 0 7px;
+}
+
+.page-heading__title {
+  color:var(--forest);
+  font-family:Georgia,serif;
+  font-size:clamp(25px,3vw,37px);
+  line-height:1.15;
+  margin:5px 0 9px;
+}
+
+.page-heading__description {
+  color:var(--muted);
+  font-size:14px;
+  max-width:700px;
+  margin:0;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 17px;
+  color:white;
+  background:var(--forest);
+  border:1px solid var(--forest);
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.button:hover {
+  background:var(--forest-light);
+}
+
+.text-link {
+  font-weight:bold;
+  font-size:13px;
+}
+
+.notice {
+  padding:11px;
+  color:#785719;
+  background:#fbf3df;
+  border-left:4px solid var(--warning);
+  border-radius:6px;
+  font-size:12px;
+}
+
+/* HOME */
+
+.home-layout {
+  height:100%;
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  align-items:center;
+  gap:30px;
+  max-height:100%;
+}
+
+.home-copy {
+  min-width:0;
+}
+
+.home-copy__title {
+  color:var(--forest);
+  font-family:Georgia,serif;
+  font-size:clamp(34px,4.1vw,53px);
+  line-height:1.1;
+  margin:10px 0 15px;
+}
+
+.home-copy__description {
+  max-width:570px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+
+.actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:17px;
+  margin:20px 0;
+}
+
+.features {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:17px 0;
+}
+
+.features__item {
+  padding:6px 10px;
+  color:var(--forest);
+  background:var(--soft);
+  border-radius:30px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.tools-row {
+  display:flex;
+  gap:9px;
+  margin-top:17px;
+}
+
+.tool-button {
+  padding:8px 11px;
+  color:var(--forest);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.hero {
+  position:relative;
+  height:min(65vh,440px);
+  min-height:260px;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--soft);
+  box-shadow:var(--shadow);
+}
+
+.hero__image {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero__stamp {
+  position:absolute;
+  top:15px;
+  left:15px;
+  padding:11px;
+  background:white;
+  color:var(--forest);
+  border-radius:8px;
+  display:grid;
+  font-size:11px;
+}
+
+.hero__caption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:25px 17px 17px;
+  color:white;
+  background:linear-gradient(transparent,#102d20e8);
+  display:grid;
+}
+
+.hero__caption strong {
+  font-size:17px;
+}
+
+.home-bottom {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+
+.bottom-item {
+  padding:13px 15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.bottom-item__title {
+  display:block;
+  color:var(--forest);
+  font-size:15px;
+}
+
+.bottom-item__description {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* ABOUT */
+
+.about-layout {
+  height:100%;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:25px;
+  align-items:center;
+}
+
+.about-copy {
+  max-width:680px;
+}
+
+.about-copy__text {
+  color:var(--muted);
+  font-size:14px;
+  margin:13px 0;
+  line-height:1.7;
+}
+
+.highlight {
+  padding:21px;
+  background:var(--soft);
+  border-radius:var(--radius);
+}
+
+.highlight__title {
+  color:var(--forest);
+  margin:0 0 10px;
+  font-size:19px;
+}
+
+.highlight__list {
+  padding-left:19px;
+  margin:8px 0 15px;
+}
+
+.highlight__item {
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.highlight__subtitle {
+  color:var(--forest);
+  margin:14px 0 5px;
+}
+
+/* MEDIA */
+
+.media-content {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.media-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:20px;
+}
+
+.media-panel,
+.media-photo-panel {
+  margin:0;
+  padding:20px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.media-panel__title,
+.media-photo-panel h2 {
+  color:var(--forest);
+  font-size:19px;
+  margin:0 0 7px;
+}
+
+.media-panel__note,
+.media-photo-panel p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.media-panel__audio {
+  width:100%;
+  margin-top:20px;
+}
+
+.media-photo-panel__frame {
+  height:210px;
+  margin-top:12px;
+  border-radius:9px;
+  overflow:hidden;
+  background:var(--soft);
+}
+
+.media-photo-panel__frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.media-photo-panel__placeholder {
+  height:100%;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  color:var(--forest);
+  font-weight:bold;
+}
+
+/* CONTACT */
+
+.contact-layout {
+  height:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+
+.contact-copy__title {
+  color:var(--forest);
+  font-family:Georgia,serif;
+  font-size:clamp(29px,3.5vw,40px);
+  line-height:1.2;
+  margin:8px 0 13px;
+}
+
+.contact-copy__text {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.contact-detail {
+  padding:11px 14px;
+  margin:12px 0;
+  background:var(--soft);
+  border-radius:8px;
+  font-size:13px;
+}
+
+.contact-detail__label {
+  display:block;
+  color:var(--forest);
+  font-weight:bold;
+}
+
+.contact-form {
+  padding:22px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.contact-form__title {
+  color:var(--forest);
+  margin:0 0 10px;
+  font-size:20px;
+}
+
+.form-group {
+  display:grid;
+  gap:5px;
+  margin:11px 0;
+}
+
+.form-group__label {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.form-group__control {
+  width:100%;
+  padding:9px 11px;
+  color:var(--ink);
+  background:white;
+  border:1px solid #aab8ad;
+  border-radius:6px;
+  font-size:13px;
+}
+
+.form-group__control--textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.form-message {
+  color:var(--success);
+  font-size:12px;
+}
+
+/* SERVICES */
+
+.services-heading {
+  margin-bottom:17px;
+}
+
+.search-panel {
+  padding:17px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:15px;
+}
+
+.search-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:9px;
+}
+
+.search-row__input,
+.filter-row__select {
+  width:100%;
+  padding:10px;
+  border:1px solid #aab8ad;
+  border-radius:6px;
+  background:white;
+  color:var(--ink);
+}
+
+.search-row__button {
+  padding:9px 20px;
+  background:var(--forest);
+  color:white;
+  border:0;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+.filter-row {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.filter-row__label {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.filter-row__select {
+  width:auto;
+  min-width:145px;
+  font-size:12px;
+}
+
+.results-info {
+  color:var(--muted);
+  font-size:12px;
+  margin:10px 0;
+}
+
+.medicine-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+
+.medicine-card {
+  padding:15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+}
+
+.medicine-card h3 {
+  color:var(--forest);
+  font-size:16px;
+  margin:0 0 5px;
+}
+
+.medicine-card p {
+  color:var(--muted);
+  font-size:11px;
+  margin:3px 0;
+}
+
+.medicine-card__price {
+  color:var(--forest);
+  font-size:17px;
+  font-weight:bold;
+  margin:9px 0;
+}
+
+.stock-badge {
+  display:inline-block;
+  width:max-content;
+  padding:4px 9px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:bold;
+  margin:7px 0;
+}
+
+.stock-badge--available {
+  color:#17623b;
+  background:#e1f2e7;
+}
+
+.stock-badge--low {
+  color:#805510;
+  background:#fbf0d7;
+}
+
+.stock-badge--out {
+  color:#94352e;
+  background:#f9e5e3;
+}
+
+.stock-badge--unknown {
+  color:#53615a;
+  background:#e9ece9;
+}
+
+.medicine-card__button {
+  margin-top:10px;
+  padding:8px;
+  color:white;
+  background:var(--forest);
+  border:0;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.pagination {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin:19px 0;
+}
+
+.pagination__button {
+  padding:8px 14px;
+  background:var(--forest);
+  color:white;
+  border:0;
+  border-radius:6px;
+  font-size:12px;
+}
+
+.pagination__button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.legend {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:13px 0;
+}
+
+.legend .stock-badge {margin:0}
+
+.request-section {
+  margin-top:25px;
+  padding:20px;
+  background:var(--soft);
+  border-radius:var(--radius);
+}
+
+.request-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:center;
+}
+
+.request-copy__title {
+  color:var(--forest);
+  font-family:Georgia,serif;
+  font-size:25px;
+}
+
+.request-copy__text {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.request-form {
+  padding:16px;
+  background:white;
+  border-radius:9px;
+}
+
+.request-form__title {
+  color:var(--forest);
+  margin:0;
+}
+
+/* MODAL */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:#0009;
+  display:grid;
+  place-items:center;
+  padding:15px;
+}
+
+.modal__content {
+  width:min(550px,100%);
+  max-height:85vh;
+  overflow:auto;
+  padding:22px;
+  background:white;
+  border-radius:12px;
+}
+
+.modal__head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.modal__title {
+  color:var(--forest);
+  font-size:20px;
+}
+
+.modal__close {
+  padding:5px 12px;
+  color:white;
+  background:var(--forest);
+  border:0;
+  border-radius:5px;
+  font-size:20px;
+}
+
+.price-comparison {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+.price-comparison th,
+.price-comparison td {
+  padding:9px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+
+.price-comparison th {
+  color:var(--forest);
+  background:var(--soft);
+}
+
+/* FOOTER */
+
+.site-footer {
+  flex-shrink:0;
+  min-height:48px;
+  padding:10px 4%;
+  color:white;
+  background:var(--forest);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+}
+
+/* ACCESSIBILITY */
+
+.large-text {font-size:18px}
+
+.large-text .site-main {font-size:18px}
+
+.high-contrast {
+  --cream:#fff;
+  --paper:#fff;
+  --ink:#000;
+  --muted:#222;
+  --border:#555;
+  --soft:#eee;
+  --forest:#001d12;
+  --forest-light:#003d25;
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .site-header {
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:9px 2%;
+  }
+
+  .site-header__right {
+    width:100%;
+    justify-content:center;
+  }
+
+  .site-main {padding:15px 3%}
+
+  .home-layout {gap:17px}
+
+  .home-copy__title {font-size:35px}
+
+  .about-layout {gap:15px}
+
+  .highlight {padding:14px}
+
+  .medicine-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .site-header {
+    padding:7px 3px;
+    gap:5px;
+  }
+
+  .site-header__logo {
+    width:34px;
+    height:34px;
+    font-size:22px;
+  }
+
+  .site-header__brand-name {font-size:17px}
+
+  .site-header__tagline {font-size:9px}
+
+  .site-header__right {
+    flex-wrap:wrap;
+    gap:5px;
+  }
+
+  .site-nav {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    width:100%;
+  }
+
+  .site-nav__link {
+    text-align:center;
+    padding:6px 2px;
+    font-size:10px;
+  }
+
+  .language-switch__button {
+    padding:4px 9px;
+    font-size:10px;
+  }
+
+  .site-main {padding:12px 4%}
+
+  .home-layout {
+    grid-template-columns:1fr;
+    align-content:center;
+    gap:8px;
+  }
+
+  .home-copy__title {
+    font-size:clamp(27px,7vw,36px);
+    margin:5px 0 8px;
+  }
+
+  .home-copy__description {
+    font-size:11px;
+    margin:7px 0;
+  }
+
+  .home-copy .eyebrow {font-size:9px}
+
+  .actions {margin:10px 0;gap:10px}
+
+  .button {padding:8px 12px;font-size:11px}
+
+  .text-link {font-size:11px}
+
+  .features {margin:9px 0;gap:5px}
+
+  .features__item {font-size:9px;padding:4px 7px}
+
+  .tools-row {margin-top:8px}
+
+  .tool-button {font-size:10px;padding:6px 8px}
+
+  .hero {display:none}
+
+  .home-bottom {gap:6px;margin-top:12px}
+
+  .bottom-item {padding:8px}
+
+  .bottom-item__title {font-size:12px}
+
+  .bottom-item__description {font-size:9px}
+
+  .about-layout {
+    grid-template-columns:1fr;
+    align-content:center;
+    gap:10px;
+  }
+
+  .about-copy__text {
+    font-size:11px;
+    margin:7px 0;
+  }
+
+  .highlight {padding:12px}
+
+  .highlight__title {font-size:15px}
+
+  .highlight__item {font-size:10px;margin-bottom:4px}
+
+  .highlight__subtitle {font-size:12px}
+
+  .highlight .notice {font-size:10px;padding:7px}
+
+  .media-content {justify-content:center}
+
+  .media-layout {
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:10px;
+  }
+
+  .media-panel,.media-photo-panel {padding:12px}
+
+  .media-panel__title,.media-photo-panel h2 {font-size:14px}
+
+  .media-panel__note,.media-photo-panel p {font-size:10px}
+
+  .media-panel__audio {margin-top:7px}
+
+  .media-photo-panel__frame {height:100px}
+
+  .contact-layout {
+    grid-template-columns:1fr;
+    align-content:center;
+    gap:10px;
+  }
+
+  .contact-copy__title {font-size:27px;margin:4px 0}
+
+  .contact-copy__text {font-size:11px;margin:5px 0}
+
+  .contact-detail {padding:7px 10px;margin:6px 0;font-size:10px}
+
+  .contact-copy .notice {font-size:10px;padding:8px}
+
+  .contact-form {padding:12px}
+
+  .contact-form__title {font-size:15px}
+
+  .form-group {margin:6px 0;gap:3px}
+
+  .form-group__label {font-size:10px}
+
+  .form-group__control {padding:7px;font-size:11px}
+
+  .form-group__control--textarea {min-height:55px}
+
+  .services-heading .page-heading__title {font-size:25px}
+
+  .medicine-grid {grid-template-columns:1fr}
+
+  .search-row {grid-template-columns:1fr}
+
+  .filter-row {align-items:stretch;flex-direction:column}
+
+  .filter-row__select {width:100%}
+
+  .request-layout {grid-template-columns:1fr}
+
+  .site-footer {
+    min-height:42px;
+    padding:7px;
+    justify-content:center;
+    text-align:center;
+    flex-wrap:wrap;
+    font-size:9px;
+    gap:2px;
+  }
+}
+
+/* SHORT LAPTOP SCREENS */
+
+@media(max-height:700px) and (min-width:601px) {
+  .site-header {min-height:65px;padding:5px 3%}
+
+  .site-header__logo {width:36px;height:36px}
+
+  .site-header__brand-name {font-size:18px}
+
+  .site-main {padding:10px 3%}
+
+  .hero {height:45vh;min-height:200px}
+
+  .home-copy__title {font-size:36px}
+
+  .home-copy__description {font-size:12px}
+
+  .about-copy__text {font-size:12px;margin:7px 0}
+
+  .highlight {padding:12px}
+
+  .highlight__item {margin-bottom:4px;font-size:11px}
+
+  .contact-form {padding:13px}
+
+  .form-group {margin:7px 0}
+
+  .media-photo-panel__frame {height:150px}
+
+  .site-footer {min-height:38px;padding:6px 3%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <div class="site-header__brand">
+    <div class="site-header__logo" role="img" aria-label="MedSuyo PH logo">+</div>
+
+    <div>
+      <p class="site-header__brand-name">MedSuyo PH</p>
+      <p class="site-header__tagline" data-i18n="tagline">Medicine Availability & Accessibility</p>
+    </div>
+  </div>
+
+  <div class="site-header__right">
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-nav__link active" href="#home" data-page="home" data-i18n="home">Home</a>
+      <a class="site-nav__link" href="#about" data-page="about" data-i18n="about">About</a>
+      <a class="site-nav__link" href="#services" data-page="services" data-i18n="services">Services</a>
+      <a class="site-nav__link" href="#media" data-page="media" data-i18n="media">Media</a>
+      <a class="site-nav__link" href="#contact" data-page="contact" data-i18n="contact">Contact</a>
+    </nav>
+
+    <div class="language-switch">
+      <button class="language-switch__button active" type="button" data-language="en" aria-pressed="true">EN</button>
+      <button class="language-switch__button" type="button" data-language="fil" aria-pressed="false">FIL</button>
+    </div>
+
+  </div>
+
+</header>
+
+<main class="site-main" id="main-content">
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+  <div class="home-layout">
+
+    <div class="home-copy">
+
+      <p class="eyebrow" data-i18n="homeEyebrow">Medicine information, made easier</p>
+
+      <h1 class="home-copy__title" data-i18n="homeTitle">
+        Know what's available. Before you go.
+      </h1>
+
+      <p class="home-copy__description" data-i18n="homeDescription">
+        Finding a prescribed medicine should not mean going from one pharmacy to another. MedSuyo PH brings medicine listings and participating pharmacy information together, helping patients and caregivers plan their next visit with more confidence.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="#services" data-i18n="explore">Explore medicines →</a>
+        <a class="text-link" href="#about" data-i18n="learn">Learn about MedSuyo</a>
+      </div>
+
+      <div class="features">
+        <span class="features__item" data-i18n="feature1">Search by brand or generic name</span>
+        <span class="features__item" data-i18n="feature2">Pharmacy information</span>
+        <span class="features__item" data-i18n="feature3">English & Filipino</span>
+      </div>
+
+      <div class="tools-row">
+        <button class="tool-button" id="largeTextButton" data-i18n="largeText">A+ Larger text</button>
+        <button class="tool-button" id="contrastButton" data-i18n="contrast">◐ High contrast</button>
+      </div>
+
+    </div>
+
+    <div class="hero">
+      <img class="hero__image"
+      src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=85"
+      alt="Healthcare professional in a white coat">
+
+      <div class="hero__stamp">
+        <strong>MedSuyo PH</strong>
+        <span data-i18n="heroStamp">A simpler way to find medicine information</span>
+      </div>
+
+      <div class="hero__caption">
+        <small data-i18n="heroSmall">Know before you go</small>
+        <strong data-i18n="heroCaption">Less searching. More peace of mind.</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="home-bottom">
+
+    <div class="bottom-item">
+      <strong class="bottom-item__title" data-i18n="step1">Search</strong>
+      <span class="bottom-item__description" data-i18n="step1desc">
+        Look up a medicine by brand or generic name.
+      </span>
+    </div>
+
+    <div class="bottom-item">
+      <strong class="bottom-item__title" data-i18n="step2">Check listings</strong>
+      <span class="bottom-item__description" data-i18n="step2desc">
+        Review reported stock status and pharmacy details.
+      </span>
+    </div>
+
+    <div class="bottom-item">
+      <strong class="bottom-item__title" data-i18n="step3">Confirm first</strong>
+      <span class="bottom-item__description" data-i18n="step3desc">
+        Contact the pharmacy to verify availability before visiting.
+      </span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section class="page" id="about">
+
+  <div class="about-layout">
+
+    <div class="about-copy">
+
+      <p class="eyebrow" data-i18n="aboutEyebrow">About MedSuyo PH</p>
+
+      <h1 class="page-heading__title" data-i18n="aboutTitle">
+        About MedSuyo PH
+      </h1>
+
+      <p class="about-copy__text" data-i18n="aboutText1">
+        MedSuyo PH is a medicine information and availability platform that helps patients, senior citizens, caregivers, and Filipino households explore medicine listings and participating pharmacy information more conveniently.
+      </p>
+
+      <p class="about-copy__text" data-i18n="aboutText2">
+        The platform brings together searchable medicine information, clear availability labels, update details, accessible English and Filipino navigation, and a way for users to report incorrect listings.
+      </p>
+
+      <p class="about-copy__text" data-i18n="aboutText3">
+        The goal is to reduce avoidable pharmacy visits, travel costs, and the effort involved in searching for prescribed medicines.
+      </p>
+
+    </div>
+
+    <aside class="highlight">
+
+      <h2 class="highlight__title" data-i18n="designed">Designed around people</h2>
+
+      <ul class="highlight__list">
+        <li class="highlight__item" data-i18n="aboutBullet1">Search by brand or generic name.</li>
+        <li class="highlight__item" data-i18n="aboutBullet2">See stock status and when it was last updated.</li>
+        <li class="highlight__item" data-i18n="aboutBullet3">Review pharmacy area and contact information when provided.</li>
+        <li class="highlight__item" data-i18n="aboutBullet4">Use readable text, high contrast, and English/Filipino labels.</li>
+        <li class="highlight__item" data-i18n="aboutBullet5">Compare listed pharmacy prices.</li>
+      </ul>
+
+      <h3 class="highlight__subtitle" data-i18n="projectGoals">Project goals</h3>
+
+      <ul class="highlight__list">
+        <li class="highlight__item" data-i18n="goal1">Provide accessible medicine listing information.</li>
+        <li class="highlight__item" data-i18n="goal2">Present reported availability with clear update labels.</li>
+        <li class="highlight__item" data-i18n="goal3">Make the website easier to use on mobile devices.</li>
+      </ul>
+
+      <div class="notice" data-i18n="medicalNotice">
+        MedSuyo PH does not sell, prescribe, or recommend medicines. Always follow a qualified healthcare professional's advice.
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<!-- SERVICES PAGE -->
+
+<section class="page" id="services">
+
+  <div class="services-heading">
+
+    <p class="eyebrow" data-i18n="directory">Medicine directory</p>
+
+    <h1 class="page-heading__title" data-i18n="findMedicines">Find Medicines</h1>
+
+    <p class="page-heading__description" data-i18n="servicesDescription">
+      Search medicines by name, generic name, or category. Review reported availability, prices, and pharmacy listing details before planning your visit.
+    </p>
+
+  </div>
+
+  <div class="search-panel">
+
+    <div class="search-row">
+
+      <input
+        class="search-row__input"
+        type="search"
+        id="medicineSearch"
+        data-i18n-placeholder="searchPlaceholder"
+        placeholder="Enter medicine or generic name..."
+        aria-label="Search medicines">
+
+      <button class="search-row__button" id="searchButton" data-i18n="search">
+        Search
+      </button>
+
+    </div>
+
+    <div class="filter-row">
+
+      <label class="filter-row__label" for="stockFilter" data-i18n="availability">
+        Filter by availability:
+      </label>
+
+      <select class="filter-row__select" id="stockFilter">
+        <option value="all" data-i18n="allStatuses">All statuses</option>
+        <option value="available" data-i18n="inStock">In stock</option>
+        <option value="low" data-i18n="lowStock">Low stock</option>
+        <option value="out" data-i18n="outStock">Out of stock</option>
+        <option value="unknown" data-i18n="notReported">Not reported</option>
+      </select>
+
+      <label class="filter-row__label" for="categoryFilter" data-i18n="category">
+        Category:
+      </label>
+
+      <select class="filter-row__select" id="categoryFilter">
+        <option value="all" data-i18n="allCategories">All categories</option>
+        <option value="pain" data-i18n="pain">Pain relief</option>
+        <option value="allergy" data-i18n="allergy">Allergy</option>
+        <option value="vitamin" data-i18n="vitamin">Vitamins</option>
+        <option value="digestive" data-i18n="digestive">Digestive health</option>
+        <option value="cough" data-i18n="cough">Cough and cold</option>
+      </select>
+
+    </div>
+
+  </div>
+
+  <p class="results-info" id="resultsInfo" aria-live="polite"></p>
+
+  <div class="medicine-grid" id="medicineGrid"></div>
+
+  <div class="pagination">
+
+    <button class="pagination__button" id="previousButton" data-i18n="previous">
+      Previous
+    </button>
+
+    <span id="pageNumber">Page 1</span>
+
+    <button class="pagination__button" id="nextButton" data-i18n="next">
+      Next
+    </button>
+
+  </div>
+
+  <div class="legend">
+    <span class="stock-badge stock-badge--available" data-i18n="inStock">● In stock</span>
+    <span class="stock-badge stock-badge--low" data-i18n="lowStock">● Low stock</span>
+    <span class="stock-badge stock-badge--out" data-i18n="outStock">● Out of stock</span>
+    <span class="stock-badge stock-badge--unknown" data-i18n="notReported">● Not reported</span>
+  </div>
+
+  <p class="notice" data-i18n="stockNotice">
+    Availability information may change. Please contact the listed pharmacy to confirm current stock before visiting. Prices and stock shown in this prototype are illustrative sample data.
+  </p>
+
+  <section class="request-section">
+
+    <div class="request-layout">
+
+      <div class="request-copy">
+
+        <p class="eyebrow" data-i18n="cannotFind">Can't find what you need?</p>
+
+        <h2 class="request-copy__title" data-i18n="requestTitle">
+          Request a Medicine
+        </h2>
+
+        <p class="request-copy__text" data-i18n="requestDescription">
+          Can't find the medicine you need? Send us a request and provide the medicine name. Our team can review your inquiry and assist with the next steps.
+        </p>
+
+        <div class="notice" data-i18n="privacyNotice">
+          For your privacy, please do not include diagnoses or other sensitive medical information.
+        </div>
+
+      </div>
+
+      <form class="request-form" id="requestForm">
+
+        <h3 class="request-form__title" data-i18n="medicineRequest">
+          Medicine request
+        </h3>
+
+        <div class="form-group">
+
+          <label class="form-group__label" for="requestMedicine" data-i18n="medicineName">
+            Medicine name
+          </label>
+
+          <input
+            class="form-group__control"
+            id="requestMedicine"
+            required
+            minlength="3"
+            data-i18n-placeholder="enterMedicine"
+            placeholder="Enter medicine name">
+
+        </div>
+
+        <button class="button" type="submit" data-i18n="submitRequest">
+          Submit medicine request
+        </button>
+
+        <p class="form-message" id="requestMessage" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</section>
+
+<!-- MEDIA PAGE -->
+
+<section class="page" id="media">
+
+  <div class="media-content">
+
+    <div class="page-heading">
+      <p class="eyebrow" data-i18n="listen">Listen and learn</p>
+
+      <h1 class="page-heading__title" data-i18n="mediaTitle">
+        MedSuyo PH Media
+      </h1>
+
+      <p class="page-heading__description" data-i18n="mediaDescription">
+        Learn how MedSuyo PH helps make medicine information easier to find and understand.
+      </p>
+    </div>
+
+    <div class="media-layout">
+
+      <figure class="media-panel">
+
+        <figcaption>
+          <h2 class="media-panel__title" data-i18n="audioTitle">
+            MedSuyo PH introduction
+          </h2>
+
+          <p class="media-panel__note" data-i18n="audioDescription">
+            Discover our services, medicine search features, and ways to get assistance.
+          </p>
+        </figcaption>
+
+        <audio class="media-panel__audio" controls preload="none">
+          <source src="audio/medsuyo-introduction.mp3" type="audio/mpeg">
+          <source src="audio/medsuyo-introduction.ogg" type="audio/ogg">
+          Your browser does not support the audio element.
+        </audio>
+
+      </figure>
+
+      <figure class="media-photo-panel">
+
+        <figcaption>
+          <h2 data-i18n="photoTitle">MedSuyo PH project photo</h2>
+
+          <p data-i18n="photoDescription">
+            MedSuyo PH is committed to making medicine information more accessible to Filipino communities.
+          </p>
+        </figcaption>
+
+        <div class="media-photo-panel__frame">
+
+          <img
+            src="images/media-photo.jpg"
+            alt="MedSuyo PH project or team photo"
+            id="mediaPhoto">
+
+          <p class="media-photo-panel__placeholder" id="mediaPlaceholder" hidden>
+            MedSuyo PH
+          </p>
+
+        </div>
+
+      </figure>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section class="page" id="contact">
+
+  <div class="contact-layout">
+
+    <div class="contact-copy">
+
+      <p class="eyebrow" data-i18n="feedbackEyebrow">
+        We welcome your feedback
+      </p>
+
+      <h1 class="contact-copy__title" data-i18n="contactTitle">
+        Contact & Feedback
+      </h1>
+
+      <p class="contact-copy__text" data-i18n="contactDescription">
+        Have a question, suggestion, or concern? Send MedSuyo PH a message using the contact form. We appreciate your feedback and inquiries.
+      </p>
+
+      <div class="contact-detail">
+        <strong class="contact-detail__label" data-i18n="serviceArea">
+          Service area
+        </strong>
+        Baguio City, Philippines
+      </div>
+
+      <div class="contact-detail">
+        <strong class="contact-detail__label" data-i18n="platformPurpose">
+          Platform purpose
+        </strong>
+        <span data-i18n="platformPurposeText">
+          Medicine availability information and accessibility
+        </span>
+      </div>
+
+      <div class="notice" data-i18n="contactNotice">
+        For medicine-related concerns, please consult a licensed healthcare professional. Do not send prescriptions or sensitive medical records through this form.
+      </div>
+
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+      <h2 class="contact-form__title" data-i18n="sendFeedback">
+        Send feedback
+      </h2>
+
+      <div class="form-group">
+
+        <label class="form-group__label" for="contactName" data-i18n="name">
+          Name
+        </label>
+
+        <input
+          class="form-group__control"
+          id="contactName"
+          name="name"
+          type="text"
+          required
+          minlength="3"
+          data-i18n-placeholder="enterName"
+          placeholder="Enter your name">
+
+      </div>
+
+      <div class="form-group">
+
+        <label class="form-group__label" for="contactEmail" data-i18n="email">
+          Email address
+        </label>
+
+        <input
+          class="form-group__control"
+          id="contactEmail"
+          name="email"
+          type="email"
+          required
+          data-i18n-placeholder="enterEmail"
+          placeholder="Enter your email">
+
+      </div>
+
+      <div class="form-group">
+
+        <label class="form-group__label" for="contactMessage" data-i18n="message">
+          Message
+        </label>
+
+        <textarea
+          class="form-group__control form-group__control--textarea"
+          id="contactMessage"
+          name="message"
+          required
+          minlength="3"
+          data-i18n-placeholder="writeMessage"
+          placeholder="Write your message..."></textarea>
+
+      </div>
+
+      <button type="submit" class="button" data-i18n="sendMessage">
+        Send message
+      </button>
+
+      <p class="form-message" id="formMessage" aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <span>
+    <strong>MedSuyo PH</strong> |
+    <span data-i18n="footerDescription">Medicine availability & accessibility platform</span>
+  </span>
+
+  <span>© 2026 MedSuyo PH. All rights reserved.</span>
+
+</footer>
+
+<!-- MEDICINE DETAILS MODAL -->
+
+<div class="modal" id="medicineModal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+
+  <div class="modal__content">
+
+    <div class="modal__head">
+      <h2 class="modal__title" id="modalTitle">Medicine details</h2>
+      <button class="modal__close" id="modalClose" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div id="modalBody"></div>
+
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   LANGUAGE TRANSLATIONS
+===================================== */
+
+const translations = {
+
+en: {
+  tagline:"Medicine Availability & Accessibility",
+  home:"Home",about:"About",services:"Services",media:"Media",contact:"Contact",
+
+  homeEyebrow:"Medicine information, made easier",
+  homeTitle:"Know what's available. Before you go.",
+  homeDescription:"Finding a prescribed medicine should not mean going from one pharmacy to another. MedSuyo PH brings medicine listings and participating pharmacy information together, helping patients and caregivers plan their next visit with more confidence.",
+  explore:"Explore medicines →",
+  learn:"Learn about MedSuyo",
+  feature1:"Search by brand or generic name",
+  feature2:"Pharmacy information",
+  feature3:"English & Filipino",
+  largeText:"A+ Larger text",
+  contrast:"◐ High contrast",
+  heroStamp:"A simpler way to find medicine information",
+  heroSmall:"Know before you go",
+  heroCaption:"Less searching. More peace of mind.",
+  step1:"Search",
+  step1desc:"Look up a medicine by brand or generic name.",
+  step2:"Check listings",
+  step2desc:"Review reported stock status and pharmacy details.",
+  step3:"Confirm first",
+  step3desc:"Contact the pharmacy to verify availability before visiting.",
+
+  aboutEyebrow:"About MedSuyo PH",
+  aboutTitle:"About MedSuyo PH",
+  aboutText1:"MedSuyo PH is a medicine information and availability platform that helps patients, senior citizens, caregivers, and Filipino households explore medicine listings and participating pharmacy information more conveniently.",
+  aboutText2:"The platform brings together searchable medicine information, clear availability labels, update details, accessible English and Filipino navigation, and a way for users to report incorrect listings.",
+  aboutText3:"The goal is to reduce avoidable pharmacy visits, travel costs, and the effort involved in searching for prescribed medicines.",
+  designed:"Designed around people",
+  aboutBullet1:"Search by brand or generic name.",
+  aboutBullet2:"See stock status and when it was last updated.",
+  aboutBullet3:"Review pharmacy area and contact information when provided.",
+  aboutBullet4:"Use readable text, high contrast, and English/Filipino labels.",
+  aboutBullet5:"Compare listed pharmacy prices.",
+  projectGoals:"Project goals",
+  goal1:"Provide accessible medicine listing information.",
+  goal2:"Present reported availability with clear update labels.",
+  goal3:"Make the website easier to use on mobile devices.",
+  medicalNotice:"MedSuyo PH does not sell, prescribe, or recommend medicines. Always follow a qualified healthcare professional's advice.",
+
+  directory:"Medicine directory",
+  findMedicines:"Find Medicines",
+  servicesDescription:"Search medicines by name, generic name, or category. Review reported availability, prices, and pharmacy listing details before planning your visit.",
+  searchPlaceholder:"Enter medicine or generic name...",
+  search:"Search",
+  availability:"Filter by availability:",
+  allStatuses:"All statuses",
+  inStock:"● In stock",
+  lowStock:"● Low stock",
+  outStock:"● Out of stock",
+  notReported:"● Not reported",
+  category:"Category:",
+  allCategories:"All categories",
+  pain:"Pain relief",
+  allergy:"Allergy",
+  vitamin:"Vitamins",
+  digestive:"Digestive health",
+  cough:"Cough and cold",
+  previous:"Previous",
+  next:"Next",
+  stockNotice:"Availability information may change. Please contact the listed pharmacy to confirm current stock before visiting. Prices and stock shown in this prototype are illustrative sample data.",
+  cannotFind:"Can't find what you need?",
+  requestTitle:"Request a Medicine",
+  requestDescription:"Can't find the medicine you need? Send us a request and provide the medicine name. Our team can review your inquiry and assist with the next steps.",
+  privacyNotice:"For your privacy, please do not include diagnoses or other sensitive medical information.",
+  medicineRequest:"Medicine request",
+  medicineName:"Medicine name",
+  enterMedicine:"Enter medicine name",
+  submitRequest:"Submit medicine request",
+
+  listen:"Listen and learn",
+  mediaTitle:"MedSuyo PH Media",
+  mediaDescription:"Learn how MedSuyo PH helps make medicine information easier to find and understand.",
+  audioTitle:"MedSuyo PH introduction",
+  audioDescription:"Discover our services, medicine search features, and ways to get assistance.",
+  photoTitle:"MedSuyo PH project photo",
+  photoDescription:"MedSuyo PH is committed to making medicine information more accessible to Filipino communities.",
+
+  feedbackEyebrow:"We welcome your feedback",
+  contactTitle:"Contact & Feedback",
+  contactDescription:"Have a question, suggestion, or concern? Send MedSuyo PH a message using the contact form. We appreciate your feedback and inquiries.",
+  serviceArea:"Service area",
+  platformPurpose:"Platform purpose",
+  platformPurposeText:"Medicine availability information and accessibility",
+  contactNotice:"For medicine-related concerns, please consult a licensed healthcare professional. Do not send prescriptions or sensitive medical records through this form.",
+  sendFeedback:"Send feedback",
+  name:"Name",
+  email:"Email address",
+  message:"Message",
+  enterName:"Enter your name",
+  enterEmail:"Enter your email",
+  writeMessage:"Write your message...",
+  sendMessage:"Send message",
+  footerDescription:"Medicine availability & accessibility platform",
+
+  modalDetails:"Medicine details",
+  compare:"Sample pharmacy price comparison",
+  pharmacy:"Pharmacy",
+  price:"Price",
+  status:"Status",
+  updated:"Last updated",
+  demoNotice:"These are demonstration listings only. Prices and stock must be confirmed with the actual pharmacy.",
+  noResults:"No medicines found. Try another medicine name or filter.",
+  results:"sample medicine listing(s) found.",
+  page:"Page",
+  of:"of",
+  requestSuccess:"Demo submission successful! This request is displayed locally only. No request has been sent to a server.",
+  contactSuccess:"Demo submission successful! Your message has not been sent to an actual email or server.",
+  invalidMedicine:"Please enter a valid medicine name."
+},
+
+fil: {
+  tagline:"Availability at Accessibility ng Gamot",
+  home:"Home",about:"Tungkol",services:"Mga Serbisyo",media:"Media",contact:"Makipag-ugnayan",
+
+  homeEyebrow:"Mas madaling paghahanap ng impormasyon sa gamot",
+  homeTitle:"Alamin ang available na gamot bago bumiyahe.",
+  homeDescription:"Hindi dapat kailangang magpunta sa maraming botika para lamang makahanap ng iniresetang gamot. Pinagsasama ng MedSuyo PH ang mga listahan ng gamot at impormasyon ng mga botika upang mas mapadali ang pagpaplano ng pagbisita.",
+  explore:"Maghanap ng gamot →",
+  learn:"Alamin ang tungkol sa MedSuyo",
+  feature1:"Maghanap gamit ang brand o generic name",
+  feature2:"Impormasyon ng botika",
+  feature3:"English at Filipino",
+  largeText:"A+ Palakihin ang teksto",
+  contrast:"◐ Mataas na contrast",
+  heroStamp:"Mas madaling paghahanap ng impormasyon sa gamot",
+  heroSmall:"Alamin bago bumiyahe",
+  heroCaption:"Mas kaunting paghahanap. Mas panatag na pagbisita.",
+  step1:"Maghanap",
+  step1desc:"Maghanap ng gamot gamit ang brand o generic name.",
+  step2:"Tingnan ang mga listahan",
+  step2desc:"Suriin ang naiulat na stock at impormasyon ng botika.",
+  step3:"Kumpirmahin muna",
+  step3desc:"Makipag-ugnayan sa botika upang kumpirmahin ang availability bago bumisita.",
+
+  aboutEyebrow:"Tungkol sa MedSuyo PH",
+  aboutTitle:"Tungkol sa MedSuyo PH",
+  aboutText1:"Ang MedSuyo PH ay isang platform para sa impormasyon at availability ng gamot na tumutulong sa mga pasyente, senior citizen, caregiver, at pamilyang Pilipino na mas madaling makahanap ng mga listahan ng gamot at impormasyon ng mga botika.",
+  aboutText2:"Pinagsasama ng platform ang searchable na impormasyon ng gamot, malinaw na availability labels, detalye ng huling update, English at Filipino navigation, at paraan upang maiulat ang maling listing.",
+  aboutText3:"Layunin nitong mabawasan ang hindi kailangang pagpunta sa botika, gastos sa pamasahe, at pagsisikap sa paghahanap ng iniresetang gamot.",
+  designed:"Dinisenyo para sa mga tao",
+  aboutBullet1:"Maghanap gamit ang brand o generic name.",
+  aboutBullet2:"Tingnan ang stock status at kung kailan ito huling na-update.",
+  aboutBullet3:"Suriin ang lokasyon at contact information ng botika.",
+  aboutBullet4:"Gumamit ng madaling basahing teksto at mataas na contrast.",
+  aboutBullet5:"Ihambing ang mga nakalistang presyo ng botika.",
+  projectGoals:"Mga layunin ng proyekto",
+  goal1:"Magbigay ng madaling ma-access na impormasyon ng gamot.",
+  goal2:"Ipakita ang availability at malinaw na detalye ng update.",
+  goal3:"Gawing mas madaling gamitin ang website sa mga mobile device.",
+  medicalNotice:"Ang MedSuyo PH ay hindi nagbebenta, nagrereseta, o nagrerekomenda ng gamot. Laging sundin ang payo ng kwalipikadong healthcare professional.",
+
+  directory:"Listahan ng mga gamot",
+  findMedicines:"Maghanap ng Gamot",
+  servicesDescription:"Maghanap ng gamot gamit ang pangalan, generic name, o kategorya. Suriin ang naiulat na availability, presyo, at impormasyon ng botika bago bumisita.",
+  searchPlaceholder:"Ilagay ang pangalan ng gamot o generic name...",
+  search:"Maghanap",
+  availability:"I-filter ayon sa availability:",
+  allStatuses:"Lahat ng status",
+  inStock:"● May stock",
+  lowStock:"● Kaunti na lamang",
+  outStock:"● Walang stock",
+  notReported:"● Hindi naiulat",
+  category:"Kategorya:",
+  allCategories:"Lahat ng kategorya",
+  pain:"Pampawala ng sakit",
+  allergy:"Allergy",
+  vitamin:"Bitamina",
+  digestive:"Kalusugan ng tiyan",
+  cough:"Ubo at sipon",
+  previous:"Nakaraan",
+  next:"Susunod",
+  stockNotice:"Maaaring magbago ang availability. Makipag-ugnayan muna sa botika upang kumpirmahin ang stock bago bumisita. Mga halimbawang datos lamang ang mga presyo at stock sa prototype na ito.",
+  cannotFind:"Hindi mo makita ang kailangan mo?",
+  requestTitle:"Mag-request ng Gamot",
+  requestDescription:"Hindi mo mahanap ang gamot na kailangan mo? Magpadala ng request at ilagay ang pangalan ng gamot upang masuri namin ang iyong inquiry.",
+  privacyNotice:"Para sa iyong privacy, huwag maglagay ng diagnosis o iba pang sensitibong impormasyong medikal.",
+  medicineRequest:"Request ng gamot",
+  medicineName:"Pangalan ng gamot",
+  enterMedicine:"Ilagay ang pangalan ng gamot",
+  submitRequest:"Isumite ang request",
+
+  listen:"Makinig at matuto",
+  mediaTitle:"MedSuyo PH Media",
+  mediaDescription:"Alamin kung paano pinapadali ng MedSuyo PH ang paghahanap at pag-unawa sa impormasyon ng gamot.",
+  audioTitle:"Panimula sa MedSuyo PH",
+  audioDescription:"Tuklasin ang aming mga serbisyo, medicine search features, at mga paraan upang makahingi ng tulong.",
+  photoTitle:"Larawan ng proyekto ng MedSuyo PH",
+  photoDescription:"Layunin ng MedSuyo PH na gawing mas madaling ma-access ang impormasyon ng gamot para sa mga komunidad ng Pilipino.",
+
+  feedbackEyebrow:"Mahalaga sa amin ang iyong feedback",
+  contactTitle:"Contact at Feedback",
+  contactDescription:"May tanong, mungkahi, o concern? Magpadala ng mensahe sa MedSuyo PH gamit ang contact form. Pinahahalagahan namin ang iyong feedback at mga inquiry.",
+  serviceArea:"Lugar ng serbisyo",
+  platformPurpose:"Layunin ng platform",
+  platformPurposeText:"Impormasyon tungkol sa availability at accessibility ng gamot",
+  contactNotice:"Para sa mga tanong tungkol sa gamot, kumonsulta sa lisensyadong healthcare professional. Huwag magpadala ng reseta o sensitibong medical records gamit ang form na ito.",
+  sendFeedback:"Magpadala ng feedback",
+  name:"Pangalan",
+  email:"Email address",
+  message:"Mensahe",
+  enterName:"Ilagay ang iyong pangalan",
+  enterEmail:"Ilagay ang iyong email",
+  writeMessage:"Isulat ang iyong mensahe...",
+  sendMessage:"Ipadala ang mensahe",
+  footerDescription:"Platform para sa availability at accessibility ng gamot",
+
+  modalDetails:"Detalye ng gamot",
+  compare:"Paghahambing ng halimbawang presyo sa mga botika",
+  pharmacy:"Botika",
+  price:"Presyo",
+  status:"Status",
+  updated:"Huling update",
+  demoNotice:"Mga halimbawang listing lamang ito. Kumpirmahin ang aktuwal na presyo at stock sa mismong botika.",
+  noResults:"Walang nakitang gamot. Subukan ang ibang pangalan o filter.",
+  results:"na halimbawang listing ng gamot ang nakita.",
+  page:"Pahina",
+  of:"sa",
+  requestSuccess:"Matagumpay ang demo submission! Naka-display lamang ang request na ito sa website. Hindi ito naipadala sa isang server.",
+  contactSuccess:"Matagumpay ang demo submission! Hindi pa naipapadala ang iyong mensahe sa aktuwal na email o server.",
+  invalidMedicine:"Mangyaring maglagay ng wastong pangalan ng gamot."
+}
+
+};
+
+/* =====================================
+   LANGUAGE PREFERENCE
+===================================== */
+
+let currentLanguage = localStorage.getItem("medsuyoLanguage") || "en";
+
+function t(key) {
+  return translations[currentLanguage][key] || translations.en[key] || key;
+}
+
+function setLanguage(language) {
+
+  if (!translations[language]) return;
+
+  currentLanguage = language;
+
+  localStorage.setItem("medsuyoLanguage",language);
+
+  document.documentElement.lang = language === "fil" ? "fil" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (translations[language][key]) {
+      element.textContent = translations[language][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+
+    if (translations[language][key]) {
+      element.placeholder = translations[language][key];
+    }
+  });
+
+  document.querySelectorAll("[data-language]").forEach(button => {
+    const active = button.dataset.language === language;
+
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+
+  renderMedicines();
+}
+
+document.querySelectorAll("[data-language]").forEach(button => {
+  button.addEventListener("click",() => {
+    setLanguage(button.dataset.language);
+  });
+});
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+const pages = ["home","about","services","media","contact"];
+
+function showPage(pageName) {
+
+  if (!pages.includes(pageName)) pageName = "home";
+
+  document.body.classList.toggle(
+    "services-mode",
+    pageName === "services"
+  );
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active",page.id === pageName);
+  });
+
+  document.querySelectorAll(".site-nav__link").forEach(link => {
+
+    const active = link.dataset.page === pageName;
+
+    link.classList.toggle("active",active);
+
+    if (active) {
+      link.setAttribute("aria-current","page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+
+  });
+
+  /* No animation and no page movement */
+
+  document.querySelector(".site-main").scrollTop = 0;
+
+  if (pageName === "services") {
+    renderMedicines();
+  }
+
+}
+
+function navigateTo(pageName) {
+
+  if (!pages.includes(pageName)) return;
+
+  if (location.hash !== "#" + pageName) {
+    history.pushState(null,"","#" + pageName);
+  }
+
+  showPage(pageName);
+}
+
+document.querySelectorAll("[data-page]").forEach(link => {
+
+  link.addEventListener("click",event => {
+    event.preventDefault();
+    navigateTo(link.dataset.page);
+  });
+
+});
+
+document.querySelectorAll('a[href="#services"],a[href="#about"]').forEach(link => {
+
+  link.addEventListener("click",event => {
+    event.preventDefault();
+    navigateTo(link.getAttribute("href").substring(1));
+  });
+
+});
+
+window.addEventListener("popstate",() => {
+  showPage(location.hash.substring(1) || "home");
+});
+
+/* =====================================
+   MEDICINE DATABASE
+===================================== */
+
+const medicines = [
+
+  {
+    id:1,name:"Paracetamol",brand:"Biogesic",
+    generic:"Paracetamol",strength:"500 mg",
+    category:"pain",status:"available",
+    price:5,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:2,name:"Paracetamol",brand:"Generic Paracetamol",
+    generic:"Paracetamol",strength:"500 mg",
+    category:"pain",status:"low",
+    price:3,pharmacy:"Sample Pharmacy B",
+    updated:"December 1, 2026, 7:30 AM"
+  },
+
+  {
+    id:3,name:"Cetirizine",brand:"Allerkid / Generic",
+    generic:"Cetirizine",strength:"10 mg",
+    category:"allergy",status:"available",
+    price:8,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:4,name:"Cetirizine",brand:"Generic Cetirizine",
+    generic:"Cetirizine",strength:"10 mg",
+    category:"allergy",status:"available",
+    price:5,pharmacy:"Sample Pharmacy B",
+    updated:"December 1, 2026, 7:30 AM"
+  },
+
+  {
+    id:5,name:"Vitamin C",brand:"Generic Vitamin C",
+    generic:"Ascorbic Acid",strength:"500 mg",
+    category:"vitamin",status:"available",
+    price:6,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:6,name:"Vitamin B Complex",brand:"Generic B Complex",
+    generic:"Vitamin B Complex",strength:"Tablet",
+    category:"vitamin",status:"low",
+    price:8,pharmacy:"Sample Pharmacy B",
+    updated:"December 1, 2026, 7:30 AM"
+  },
+
+  {
+    id:7,name:"Ibuprofen",brand:"Generic Ibuprofen",
+    generic:"Ibuprofen",strength:"200 mg",
+    category:"pain",status:"available",
+    price:7,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:8,name:"Loratadine",brand:"Generic Loratadine",
+    generic:"Loratadine",strength:"10 mg",
+    category:"allergy",status:"out",
+    price:9,pharmacy:"Sample Pharmacy B",
+    updated:"December 1, 2026, 7:30 AM"
+  },
+
+  {
+    id:9,name:"Omeprazole",brand:"Generic Omeprazole",
+    generic:"Omeprazole",strength:"20 mg",
+    category:"digestive",status:"available",
+    price:8,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:10,name:"Antacid",brand:"Generic Antacid",
+    generic:"Aluminum Hydroxide + Magnesium Hydroxide",
+    strength:"Tablet",category:"digestive",
+    status:"unknown",price:6,
+    pharmacy:"Sample Pharmacy B",
+    updated:"Not yet reported"
+  },
+
+  {
+    id:11,name:"Ambroxol",brand:"Generic Ambroxol",
+    generic:"Ambroxol",strength:"30 mg",
+    category:"cough",status:"available",
+    price:7,pharmacy:"Sample Pharmacy A",
+    updated:"December 1, 2026, 8:00 AM"
+  },
+
+  {
+    id:12,name:"Salbutamol",brand:"Generic Salbutamol",
+    generic:"Salbutamol",strength:"2 mg",
+    category:"cough",status:"low",
+    price:10,pharmacy:"Sample Pharmacy B",
+    updated:"December 1, 2026, 7:30 AM"
+  }
+
+];
+
+const itemsPerPage = 6;
+
+let currentPage = 1;
+let filteredMedicines = [...medicines];
+
+const medicineGrid = document.getElementById("medicineGrid");
+const searchInput = document.getElementById("medicineSearch");
+const stockFilter = document.getElementById("stockFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+const resultsInfo = document.getElementById("resultsInfo");
+
+function currency(amount) {
+  return "₱" + Number(amount).toFixed(2);
+}
+
+function statusText(status) {
+
+  const labels = {
+    available:currentLanguage === "fil" ? "May stock" : "In stock",
+    low:currentLanguage === "fil" ? "Kaunti na lamang" : "Low stock",
+    out:currentLanguage === "fil" ? "Walang stock" : "Out of stock",
+    unknown:currentLanguage === "fil" ? "Hindi naiulat" : "Not reported"
+  };
+
+  return labels[status];
+}
+
+/* =====================================
+   SEARCH AND FILTER
+===================================== */
+
+function filterMedicines() {
+
+  const term = searchInput.value.trim().toLowerCase();
+  const status = stockFilter.value;
+  const category = categoryFilter.value;
+
+  filteredMedicines = medicines.filter(medicine => {
+
+    const matchesSearch =
+      medicine.name.toLowerCase().includes(term) ||
+      medicine.generic.toLowerCase().includes(term) ||
+      medicine.brand.toLowerCase().includes(term);
+
+    const matchesStatus =
+      status === "all" || medicine.status === status;
+
+    const matchesCategory =
+      category === "all" || medicine.category === category;
+
+    return matchesSearch && matchesStatus && matchesCategory;
+
+  });
+
+  currentPage = 1;
+
+  renderMedicines();
+}
+
+searchInput.addEventListener("input",filterMedicines);
+stockFilter.addEventListener("change",filterMedicines);
+categoryFilter.addEventListener("change",filterMedicines);
+
+document.getElementById("searchButton").addEventListener("click",filterMedicines);
+
+/* =====================================
+   MEDICINE DISPLAY
+===================================== */
+
+function renderMedicines() {
+
+  const start = (currentPage - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+
+  const visibleMedicines = filteredMedicines.slice(start,end);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredMedicines.length / itemsPerPage)
+  );
+
+  medicineGrid.innerHTML = "";
+
+  if (visibleMedicines.length === 0) {
+
+    const empty = document.createElement("div");
+    empty.className = "card";
+    empty.textContent = t("noResults");
+
+    medicineGrid.appendChild(empty);
+
+  }
+
+  visibleMedicines.forEach(medicine => {
+
+    const card = document.createElement("article");
+
+    card.className = "medicine-card";
+
+    card.innerHTML = `
+      <h3>${medicine.name}</h3>
+
+      <p><strong>Brand:</strong> ${medicine.brand}</p>
+
+      <p><strong>Generic:</strong> ${medicine.generic}</p>
+
+      <p><strong>Strength:</strong> ${medicine.strength}</p>
+
+      <span class="stock-badge stock-badge--${medicine.status}">
+        ● ${statusText(medicine.status)}
+      </span>
+
+      <div class="medicine-card__price">
+        ${currency(medicine.price)}
+      </div>
+
+      <p><strong>${currentLanguage === "fil" ? "Botika:" : "Pharmacy:"}</strong> ${medicine.pharmacy}</p>
+
+      <p><strong>${t("updated")}:</strong> ${medicine.updated}</p>
+
+      <button class="medicine-card__button" data-detail="${medicine.id}">
+        ${currentLanguage === "fil" ? "Tingnan at ihambing" : "View details & compare"}
+      </button>
+    `;
+
+    medicineGrid.appendChild(card);
+
+  });
+
+  resultsInfo.textContent =
+    `${filteredMedicines.length} ${t("results")}`;
+
+  document.getElementById("pageNumber").textContent =
+    `${t("page")} ${currentPage} ${t("of")} ${totalPages}`;
+
+  document.getElementById("previousButton").disabled =
+    currentPage <= 1;
+
+  document.getElementById("nextButton").disabled =
+    currentPage >= totalPages;
+
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+document.getElementById("previousButton").addEventListener("click",() => {
+
+  if (currentPage > 1) {
+    currentPage--;
+    renderMedicines();
+  }
+
+});
+
+document.getElementById("nextButton").addEventListener("click",() => {
+
+  const totalPages = Math.ceil(filteredMedicines.length / itemsPerPage);
+
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderMedicines();
+  }
+
+});
+
+/* =====================================
+   MEDICINE MODAL AND PRICE COMPARISON
+===================================== */
+
+const modal = document.getElementById("medicineModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+
+medicineGrid.addEventListener("click",event => {
+
+  const button = event.target.closest("[data-detail]");
+
+  if (!button) return;
+
+  const selected = medicines.find(
+    medicine => medicine.id === Number(button.dataset.detail)
+  );
+
+  if (!selected) return;
+
+  const comparison = medicines.filter(
+    medicine =>
+      medicine.generic.toLowerCase() === selected.generic.toLowerCase()
+  );
+
+  modalTitle.textContent =
+    `${selected.name} - ${t("modalDetails")}`;
+
+  const rows = comparison.map(medicine => `
+
+    <tr>
+      <td>${medicine.pharmacy}</td>
+      <td>${currency(medicine.price)}</td>
+      <td>${statusText(medicine.status)}</td>
+      <td>${medicine.updated}</td>
+    </tr>
+
+  `).join("");
+
+  modalBody.innerHTML = `
+
+    <p><strong>Brand:</strong> ${selected.brand}</p>
+
+    <p><strong>Generic:</strong> ${selected.generic}</p>
+
+    <p><strong>Strength:</strong> ${selected.strength}</p>
+
+    <h3>${t("compare")}</h3>
+
+    <div style="overflow-x:auto">
+
+      <table class="price-comparison">
+
+        <thead>
+          <tr>
+            <th>${t("pharmacy")}</th>
+            <th>${t("price")}</th>
+            <th>${t("status")}</th>
+            <th>${t("updated")}</th>
+          </tr>
+        </thead>
+
+        <tbody>${rows}</tbody>
+
+      </table>
+
+    </div>
+
+    <p class="notice" style="margin-top:12px">
+      ${t("demoNotice")}
+    </p>
+
+  `;
+
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden","false");
+
+});
+
+function closeModal() {
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden","true");
+}
+
+document.getElementById("modalClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape" && !modal.hidden) closeModal();
+});
+
+/* =====================================
+   ACCESSIBILITY TOOLS
+===================================== */
+
+document.getElementById("largeTextButton").addEventListener("click",() => {
+  document.body.classList.toggle("large-text");
+});
+
+document.getElementById("contrastButton").addEventListener("click",() => {
+  document.body.classList.toggle("high-contrast");
+});
+
+/* =====================================
+   MEDICINE REQUEST FORM
+===================================== */
+
+document.getElementById("requestForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const medicine =
+    document.getElementById("requestMedicine").value.trim();
+
+  const message =
+    document.getElementById("requestMessage");
+
+  if (medicine.length < 3) {
+    message.textContent = t("invalidMedicine");
+    return;
+  }
+
+  message.textContent = t("requestSuccess");
+
+  event.target.reset();
+
+});
+
+/* =====================================
+   CONTACT FORM
+===================================== */
+
+document.getElementById("contactForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const form = event.target;
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  document.getElementById("formMessage").textContent =
+    t("contactSuccess");
+
+  form.reset();
+
+});
+
+/* =====================================
+   MEDIA PHOTO FALLBACK
+===================================== */
+
+document.getElementById("mediaPhoto").addEventListener("error",() => {
+
+  document.getElementById("mediaPhoto").hidden = true;
+
+  document.getElementById("mediaPlaceholder").hidden = false;
+
+});
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
+setLanguage(currentLanguage);
+
+showPage(location.hash.substring(1) || "home");
+
+</script>
+
+</body>
+</html>
